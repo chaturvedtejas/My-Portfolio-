@@ -62,10 +62,16 @@ const Contact = () => {
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Tejas Chaturved</span>
+              Portfolio of <br /> <span>Tejas Chaturved</span>
             </h2>
+            <p>
+              Based on the design by{" "}
+              <a href="https://www.moncy.dev" target="_blank" rel="noreferrer" data-cursor="disable">
+                Moncy Yohannan
+              </a>
+            </p>
             <h5>
-              <MdCopyright /> 2024
+              <MdCopyright /> {new Date().getFullYear()}
             </h5>
           </div>
         </div>

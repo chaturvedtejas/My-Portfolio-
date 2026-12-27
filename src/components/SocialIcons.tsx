@@ -12,12 +12,14 @@ import HoverLinks from "./HoverLinks";
 const SocialIcons = () => {
   useEffect(() => {
     const social = document.getElementById("social") as HTMLElement;
+    const stops: Array<() => void> = [];
 
     social.querySelectorAll("span").forEach((item) => {
       const elem = item as HTMLElement;
       const link = elem.querySelector("a") as HTMLElement;
 
       const rect = elem.getBoundingClientRect();
+      let frame = 0;
       let mouseX = rect.width / 2;
       let mouseY = rect.height / 2;
       let currentX = 0;
@@ -30,7 +32,7 @@ const SocialIcons = () => {
         link.style.setProperty("--siLeft", `${currentX}px`);
         link.style.setProperty("--siTop", `${currentY}px`);
 
-        requestAnimationFrame(updatePosition);
+        frame = requestAnimationFrame(updatePosition);
       };
 
       const onMouseMove = (e: MouseEvent) => {
@@ -50,32 +52,35 @@ const SocialIcons = () => {
 
       updatePosition();
 
-      return () => {
-        elem.removeEventListener("mousemove", onMouseMove);
-      };
+      stops.push(() => {
+        cancelAnimationFrame(frame);
+        document.removeEventListener("mousemove", onMouseMove);
+      });
     });
+
+    return () => stops.forEach((stop) => stop());
   }, []);
 
   return (
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://github.com/chaturvedtejas" target="_blank" rel="noreferrer">
+          <a href="https://github.com/chaturvedtejas" aria-label="GitHub" target="_blank" rel="noreferrer">
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="https://www.linkedin.com/in/m-chaturved-tejas-1772b5257/" target="_blank" rel="noreferrer">
+          <a href="https://www.linkedin.com/in/m-chaturved-tejas-1772b5257/" aria-label="LinkedIn" target="_blank" rel="noreferrer">
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="https://x.com/Chaturved22" target="_blank" rel="noreferrer">
+          <a href="https://x.com/Chaturved22" aria-label="X" target="_blank" rel="noreferrer">
             <FaXTwitter />
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com/chaturvedtejas?igsh=YzF0MnF6ZHVqMjd0" target="_blank" rel="noreferrer">
+          <a href="https://www.instagram.com/chaturvedtejas?igsh=YzF0MnF6ZHVqMjd0" aria-label="Instagram" target="_blank" rel="noreferrer">
             <FaInstagram />
           </a>
         </span>

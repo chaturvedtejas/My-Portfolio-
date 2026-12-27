@@ -11,6 +11,7 @@ import {
   handleTouchMove,
 } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
+import { setAllTimeline } from "../utils/GsapScroll";
 import { setProgress } from "../utils/loadingProgress";
 
 const Scene = () => {
@@ -28,12 +29,23 @@ const Scene = () => {
       const aspect = container.width / container.height;
       const scene = sceneRef.current;
 
-      const renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-      });
+      const progress = setProgress((value) => setLoading(value));
+      // Without 3D the rest of the page must still open.
+      const showPageWithoutCharacter = (error: unknown) => {
+        console.warn("3D character is not available:", error);
+        setAllTimeline();
+        progress.loaded();
+      };
+
+      let renderer: THREE.WebGLRenderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      } catch (error) {
+        showPageWithoutCharacter(error);
+        return;
+      }
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
       canvasDiv.current.appendChild(renderer.domElement);
@@ -52,7 +64,6 @@ const Scene = () => {
       const clock = new THREE.Clock();
 
       const light = setLighting(scene);
-      const progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
       const onResize = () => handleResize(renderer, camera, canvasDiv, currentCharacter);
 
@@ -75,10 +86,9 @@ const Scene = () => {
               animations.startIntro();
             }, 2500);
           });
-          const onResize = () => handleResize(renderer, camera, canvasDiv, currentCharacter);
           window.addEventListener("resize", onResize);
         }
-      });
+      }).catch(showPageWithoutCharacter);
 
       let mouse = { x: 0, y: 0 },
         interpolation = { x: 0.1, y: 0.2 };
@@ -116,8 +126,9 @@ const Scene = () => {
         landingDivElement.addEventListener("touchstart", onTouchStart);
         landingDivElement.addEventListener("touchend", onTouchEnd);
       }
+      let frame = 0;
       const animate = () => {
-        requestAnimationFrame(animate);
+        frame = requestAnimationFrame(animate);
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -140,6 +151,7 @@ const Scene = () => {
         if (debounce !== undefined) {
           clearTimeout(debounce);
         }
+        cancelAnimationFrame(frame);
         scene.clear();
         renderer.dispose();
         window.removeEventListener("resize", onResize);

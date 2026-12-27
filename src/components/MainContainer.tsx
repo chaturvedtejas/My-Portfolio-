@@ -3,6 +3,7 @@ import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
 import Cursor from "./Cursor";
+import Fallback from "./Fallback";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
@@ -44,9 +45,18 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Career />
             <Work />
             {isDesktopView && (
-              <Suspense fallback={<div>Loading....</div>}>
-                <TechStack />
-              </Suspense>
+              <Fallback
+                show={
+                  <div className="section-container techstack">
+                    <h2>My Techstack</h2>
+                    <p>Python, C, SQL, JavaScript, TypeScript, React, Node.js, MongoDB, Flutter, Framer Motion</p>
+                  </div>
+                }
+              >
+                <Suspense fallback={<div>Loading…</div>}>
+                  <TechStack />
+                </Suspense>
+              </Fallback>
             )}
             <Contact />
           </div>

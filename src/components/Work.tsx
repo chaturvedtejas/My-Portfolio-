@@ -19,6 +19,7 @@ const Work = () => {
       category: "LLM Integration",
       tools: "Python, Gemini API, NLP",
       image: "/project screenshots/AI Smart Parking Chatbot — LLM Integration.png",
+      link: "https://github.com/chaturvedtejas/AI-Powered-Smart-Parking-System-AI-CHATBOT-",
     },
     {
       name: "CETRI AI Project",
@@ -31,18 +32,21 @@ const Work = () => {
       category: "Real-time Dashboard",
       tools: "Machine Learning, Analytics, Full Stack",
       image: "/project screenshots/Wind Power Forecast Dashboard.png",
+      link: "https://github.com/chaturvedtejas/WindForecast-Project",
     },
     {
       name: "Smart Safety System",
       category: "AI-Based Threat Detection",
       tools: "Computer Vision, Threat Detection",
-      image: "/project screenshots/Smart Safety System — AI-Based Threat Detection.png",
+      image: "/project screenshots/Smart Safety System — AI-Based Threat Detection.webp",
+      link: "https://github.com/chaturvedtejas/Smart-Safety-System-SSS-",
     },
     {
       name: "Handwriting Analysis",
       category: "Mental Health Prediction",
       tools: "CNN, Deep Learning, Streamlit",
       image: "/project screenshots/Handwriting Analysis for Mental Health Prediction.png",
+      link: "https://github.com/chaturvedtejas/AI-Handwriting-Pattern-Analysis-for-Mental-health-detection",
     },
     {
       name: "Autonomous Robot",
@@ -95,7 +99,8 @@ const Work = () => {
         
         <div className="work-carousel-wrapper">
           <button 
-            className={`nav-btn prev ${activeIndex === 0 ? "disabled" : ""}`} 
+            className={`nav-btn prev ${activeIndex === 0 ? "disabled" : ""}`}
+            disabled={activeIndex === 0}
             onClick={prevProject}
             aria-label="Previous Project"
           >
@@ -117,7 +122,7 @@ const Work = () => {
                     <h4>Tools and features</h4>
                     <p>{project.tools}</p>
                   </div>
-                  <WorkImage image={project.image} alt={project.name} />
+                  <WorkImage image={project.image} alt={project.name} link={project.link} />
                 </div>
               ))}
             </div>
